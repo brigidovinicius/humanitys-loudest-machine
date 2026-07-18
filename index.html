@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Humanity's Loudest Machine — A deep dive on rocket hardware</title>
+  <meta name="description" content="A cinematic, scroll-driven field guide to the anatomy of an orbital-class launch vehicle — stage by stage, part by part." />
+  <link rel="preconnect" href="https://images-assets.nasa.gov" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ░░ PRELOADER ░░ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__label">INITIALIZING FLIGHT SYSTEMS</div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <div class="loader__count"><span id="loaderPct">0</span><i>%</i></div>
+    </div>
+  </div>
+
+  <!-- ░░ GRAIN + SCANLINE OVERLAY ░░ -->
+  <div class="fx-grain" aria-hidden="true"></div>
+  <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ░░ TOP NAV ░░ -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top">
+      <span class="nav__mark">◭</span>
+      <span class="nav__title">H.L.M.</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#components">Components</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#propulsion">Propulsion</a>
+      <a href="#landscape">Landscape</a>
+    </nav>
+    <button class="nav__audio" id="audioToggle" aria-pressed="false">
+      <span class="nav__audio-bars"><i></i><i></i><i></i><i></i></span>
+      <span class="nav__audio-label">Site&nbsp;Audio</span>
+    </button>
+  </header>
+
+  <div class="scrollbar" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- ░░ FLIGHT TELEMETRY HUD ░░ -->
+  <aside class="hud" id="hud" aria-hidden="true">
+    <div class="hud__row"><span class="hud__k">MET</span><span class="hud__v" id="hudMet">T+00:00</span></div>
+    <div class="hud__row"><span class="hud__k">ALT</span><span class="hud__v"><b id="hudAlt">0</b> km</span></div>
+    <div class="hud__row"><span class="hud__k">VEL</span><span class="hud__v"><b id="hudVel">0</b> km/h</span></div>
+    <div class="hud__row"><span class="hud__k">STAGE</span><span class="hud__v" id="hudStage">PRELAUNCH</span></div>
+    <div class="hud__meter"><span id="hudMeter"></span></div>
+  </aside>
+
+  <main id="top">
+
+    <!-- ░░ HERO ░░ -->
+    <section class="hero" id="hero">
+      <div class="hero__media">
+        <img src="https://images-assets.nasa.gov/image/6864722/6864722~large.jpg" alt="A Saturn V-class launch vehicle clearing the tower under full thrust" />
+      </div>
+      <div class="hero__scrim"></div>
+      <div class="hero__content">
+        <div class="hero__kicker">
+          <span>FIELD GUIDE</span><span class="dot">•</span><span>№ 001</span><span class="dot">•</span><span>ORBITAL-CLASS HARDWARE</span>
+        </div>
+        <h1 class="hero__title">
+          <span class="line"><span class="w">Humanity's</span></span>
+          <span class="line"><span class="w">Loudest</span></span>
+          <span class="line"><span class="w accent">Machine</span></span>
+        </h1>
+        <p class="hero__sub">A deep dive on rocket hardware — the anatomy of the most powerful machine we know how to build, disassembled part by part.</p>
+        <div class="hero__cue" id="heroCue">
+          <span>SCROLL TO IGNITE</span>
+          <svg viewBox="0 0 24 40" width="18" height="30"><rect x="1" y="1" width="22" height="38" rx="11" fill="none" stroke="currentColor"/><circle class="cue-dot" cx="12" cy="10" r="3" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <div class="hero__spec">
+        <div><b>110.6</b><span>m tall</span></div>
+        <div><b>35</b><span>MN liftoff thrust</span></div>
+        <div><b>2,970</b><span>t at liftoff</span></div>
+      </div>
+    </section>
+
+    <!-- ░░ MANIFEST / INTRO ░░ -->
+    <section class="manifest" id="manifest">
+      <p class="manifest__eyebrow" data-reveal>01 — The Manifest</p>
+      <p class="manifest__lead" data-reveal>
+        A launch vehicle is a controlled explosion pointed at the sky. Ninety percent of what leaves the pad
+        is propellant; almost everything else exists to burn it, steer it, or survive it. This is a tour of the
+        machine — <em>from the flame to the fairing.</em>
+      </p>
+      <div class="stats" id="stats">
+        <div class="stat" data-reveal>
+          <span class="stat__num" data-count="7">0</span>
+          <span class="stat__unit">major subsystems</span>
+          <span class="stat__desc">From engines to avionics, each with its own failure budget.</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__num" data-count="3400" data-suffix="°C">0</span>
+          <span class="stat__unit">combustion temperature</span>
+          <span class="stat__desc">Hotter than the surface of many stars, held back by a wall of coolant.</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__num" data-count="28000" data-suffix=" km/h">0</span>
+          <span class="stat__unit">orbital velocity</span>
+          <span class="stat__desc">The real destination is not up. It is sideways, fast enough to keep falling.</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__num" data-count="2" data-suffix=" stages">0</span>
+          <span class="stat__unit">to orbit</span>
+          <span class="stat__desc">Drop the dead weight, keep accelerating what remains.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ HARDWARE COMPONENTS (pinned schematic + scrolling parts) ░░ -->
+    <section class="components" id="components">
+      <div class="components__head">
+        <p class="section-eyebrow">02 — Hardware Components</p>
+        <h2 class="section-title">The stack,<br/><span class="accent">top to flame.</span></h2>
+      </div>
+
+      <div class="components__grid">
+        <!-- pinned schematic -->
+        <div class="schematic" id="schematic">
+          <div class="schematic__sticky">
+            <div class="schematic__readout">
+              <span class="schematic__idx" id="partIdx">01</span>
+              <span class="schematic__name" id="partName">Payload Fairing</span>
+            </div>
+            <svg class="rocket" viewBox="0 0 220 900" id="rocketSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#20242c"/><stop offset="0.5" stop-color="#3a4150"/><stop offset="1" stop-color="#181b21"/>
+                </linearGradient>
+                <linearGradient id="flame" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ffd27a"/><stop offset="0.5" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ff2e2e" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- centerline -->
+              <line class="rocket__axis" x1="110" y1="20" x2="110" y2="820"/>
+
+              <!-- FAIRING -->
+              <g class="part" data-part="fairing" id="part-fairing">
+                <path d="M110 24 C 92 70 82 120 82 150 L138 150 C138 120 128 70 110 24 Z"/>
+                <line class="tick" x1="138" y1="90" x2="188" y2="90"/>
+              </g>
+              <!-- CREW / PAYLOAD -->
+              <g class="part" data-part="crew" id="part-crew">
+                <path d="M82 150 L138 150 L150 210 L70 210 Z"/>
+                <line class="tick" x1="150" y1="190" x2="196" y2="190"/>
+              </g>
+              <!-- INTERSTAGE -->
+              <g class="part" data-part="interstage" id="part-interstage">
+                <rect x="72" y="210" width="76" height="46" rx="2"/>
+                <line class="hatch" x1="72" y1="233" x2="148" y2="233"/>
+                <line class="tick" x1="148" y1="233" x2="200" y2="233"/>
+              </g>
+              <!-- SECOND STAGE -->
+              <g class="part" data-part="stage2" id="part-stage2">
+                <rect x="70" y="256" width="80" height="150" rx="3"/>
+                <circle class="glyph" cx="110" cy="330" r="16"/>
+                <line class="tick" x1="150" y1="330" x2="196" y2="330"/>
+              </g>
+              <!-- TANKS / FIRST STAGE BODY -->
+              <g class="part" data-part="tanks" id="part-tanks">
+                <rect x="66" y="406" width="88" height="300" rx="3"/>
+                <line class="hatch" x1="66" y1="470" x2="154" y2="470"/>
+                <line class="hatch" x1="66" y1="560" x2="154" y2="560"/>
+                <text class="stencil" x="110" y="640">LOX</text>
+                <line class="tick" x1="154" y1="540" x2="200" y2="540"/>
+              </g>
+              <!-- ENGINE SECTION -->
+              <g class="part" data-part="engines" id="part-engines">
+                <path d="M66 706 L154 706 L166 744 L54 744 Z"/>
+                <!-- nozzles -->
+                <path class="nozzle" d="M70 744 L86 744 L94 800 L62 800 Z"/>
+                <path class="nozzle" d="M102 744 L118 744 L126 800 L94 800 Z"/>
+                <path class="nozzle" d="M134 744 L150 744 L158 800 L126 800 Z"/>
+                <path class="plume" id="plume" d="M62 800 L158 800 L138 892 L82 892 Z" fill="url(#flame)"/>
+                <line class="tick" x1="166" y1="744" x2="200" y2="744"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- scrolling part descriptions -->
+        <div class="component-list">
+          <article class="component-block" data-part="fairing">
+            <header><span class="component-block__idx">01</span><h3>Payload Fairing</h3></header>
+            <div class="component-block__spec">
+              <span>MASS <b>1.8 t</b></span><span>JETTISON <b>~T+3:40</b></span><span>ENV <b>&lt; 6 g / 140 dB</b></span>
+            </div>
+            <p>The nose cone. Two aluminum-honeycomb clamshells shield the payload from aerodynamic pressure and
+               acoustic shock during the screaming first minutes of ascent. Once the air thins out, it is dead
+               weight — pyro bolts fire, springs push, and it falls back into the ocean.</p>
+          </article>
+
+          <article class="component-block" data-part="crew" data-img="https://images-assets.nasa.gov/image/ED08-0026-11/ED08-0026-11~large.jpg">
+            <header><span class="component-block__idx">02</span><h3>Crew &amp; Payload Module</h3></header>
+            <div class="component-block__spec">
+              <span>STRUCTURE <b>Al-Li 2195</b></span><span>CREW <b>up to 4</b></span><span>RE-ENTRY <b>2,760°C</b></span>
+            </div>
+            <p>The reason the rest of the rocket exists. A pressure vessel machined from aluminum-lithium, wrapped
+               in an ablative heat shield built to burn away on the way home. Everything below it is a disposable
+               engine for this one small, survivable box.</p>
+            <figure class="component-block__fig"><img loading="lazy" src="https://images-assets.nasa.gov/image/ED08-0026-11/ED08-0026-11~large.jpg" alt="Crew module primary structure under assembly"/><figcaption>Crew module primary structure — NASA</figcaption></figure>
+          </article>
+
+          <article class="component-block" data-part="interstage">
+            <header><span class="component-block__idx">03</span><h3>Interstage</h3></header>
+            <div class="component-block__spec">
+              <span>FUNCTION <b>separation</b></span><span>EVENT <b>hot-stage</b></span><span>ΔV COST <b>structural</b></span>
+            </div>
+            <p>A short cylindrical collar that mates the two stages and houses the separation mechanism. When the
+               first stage is spent, linear charges or pneumatic pushers split the vehicle here — sometimes while
+               the upper engine is already lighting, blowing exhaust straight through a vented ring.</p>
+          </article>
+
+          <article class="component-block" data-part="stage2">
+            <header><span class="component-block__idx">04</span><h3>Second Stage</h3></header>
+            <div class="component-block__spec">
+              <span>ENGINE <b>vacuum-optimized</b></span><span>BURN <b>~6 min</b></span><span>ISP <b>~348 s</b></span>
+            </div>
+            <p>The finisher. A single engine tuned for the vacuum, with a huge nozzle bell that would be torn
+               apart at sea level. It does the patient work of circularizing the orbit — long, gentle thrust
+               against a payload that is now most of the vehicle's remaining mass.</p>
+          </article>
+
+          <article class="component-block" data-part="tanks">
+            <header><span class="component-block__idx">05</span><h3>Propellant Tanks</h3></header>
+            <div class="component-block__spec">
+              <span>OXIDIZER <b>LOX −183°C</b></span><span>FUEL <b>RP-1 / CH₄</b></span><span>MASS FRACTION <b>~0.95</b></span>
+            </div>
+            <p>Most of the rocket is plumbing for cold liquid. Thin metal walls — pressurized to stay rigid —
+               hold hundreds of tonnes of cryogenic oxygen above the fuel. The tank <em>is</em> the airframe;
+               empty it, and the whole structure could be crushed by a strong handshake.</p>
+          </article>
+
+          <article class="component-block" data-part="engines" data-img="https://images-assets.nasa.gov/image/KSC-01pp0890/KSC-01pp0890~large.jpg">
+            <header><span class="component-block__idx">06</span><h3>Engine Section</h3></header>
+            <div class="component-block__spec">
+              <span>THRUST <b>7.4 MN ea.</b></span><span>Pc <b>300 bar</b></span><span>GIMBAL <b>±8°</b></span>
+            </div>
+            <p>The loud part. A cluster of turbopump-fed engines swallowing propellant by the tonne per second,
+               each hung on a gimbal so the flight computer can vector thrust and balance the whole stack on its
+               exhaust like a broom on a fingertip.</p>
+            <figure class="component-block__fig"><img loading="lazy" src="https://images-assets.nasa.gov/image/KSC-01pp0890/KSC-01pp0890~large.jpg" alt="A staged-combustion rocket engine with regeneratively cooled nozzle bell"/><figcaption>RS-25 staged-combustion engine &amp; nozzle — NASA</figcaption></figure>
+          </article>
+
+          <article class="component-block" data-part="engines">
+            <header><span class="component-block__idx">07</span><h3>Nozzle &amp; Turbopump</h3></header>
+            <div class="component-block__spec">
+              <span>FLOW <b>&gt; 500 kg/s</b></span><span>RPM <b>36,000</b></span><span>COOLING <b>regenerative</b></span>
+            </div>
+            <p>Inside the bell, fuel races through hundreds of hairline channels in the wall, cooling the metal a
+               fraction of a millimetre from a 3,000°C flame before being burned itself. Feeding it: a turbopump
+               with the power of a small city, spinning fast enough to drain a swimming pool in seconds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ INTERACTIVE TEARDOWN ░░ -->
+    <section class="anatomy" id="anatomy">
+      <div class="anatomy__head">
+        <p class="section-eyebrow">03 — Exploded View · Saturn V</p>
+        <h2 class="section-title">The <span class="accent">Saturn V,</span><br/>in the air.</h2>
+        <p class="anatomy__note">NASA's Apollo Moon rocket — the most powerful launch vehicle ever flown operationally: 110.6 m tall, 2,970 t at liftoff, 33 MN off the pad. Drawn from the official stack and taken apart, component by component.</p>
+        <p class="anatomy__cred">Reference: NASA — Saturn V / Apollo Program (public domain)</p>
+      </div>
+
+      <div class="teardown" id="teardownStage">
+        <div class="teardown__ui">
+          <button class="teardown__toggle" id="teardownToggle" aria-pressed="false">
+            <span class="teardown__toggle-dot"></span>
+            <span class="teardown__toggle-label">Disassemble</span>
+          </button>
+          <div class="teardown__readout">
+            <span class="teardown__count"><b id="partCount">0</b> parts</span>
+            <span class="teardown__hover" id="partHover">hover a part</span>
+          </div>
+        </div>
+
+        <svg class="teardown__svg" viewBox="0 -260 900 1360" id="rocketSvg2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="rkMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#0c1119"/>
+              <stop offset="0.5" stop-color="#1c2734"/>
+              <stop offset="1" stop-color="#090d13"/>
+            </linearGradient>
+            <linearGradient id="rkFlame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#33200f"/>
+              <stop offset="1" stop-color="#0b0c11"/>
+            </linearGradient>
+          </defs>
+          <g id="labelLayer"></g>
+          <g id="assembly">
+
+            <!-- ═══ LAUNCH ESCAPE SYSTEM ═══ -->
+            <g class="rk" data-label="Launch Escape System">
+              <path d="M450 70 L458 96 L442 96 Z"/>
+              <rect x="442" y="96" width="16" height="26" rx="1"/>
+              <path d="M445 122 L455 122 L461 156 L439 156 Z"/>
+              <line class="det" x1="439" y1="156" x2="461" y2="122"/>
+              <line class="det" x1="461" y1="156" x2="439" y2="122"/>
+            </g>
+
+            <!-- ═══ COMMAND MODULE ═══ -->
+            <g class="rk" data-label="Command Module" data-side="-0.4">
+              <path d="M442 158 L458 158 L474 196 L426 196 Z"/>
+              <circle class="det2" cx="450" cy="180" r="4"/>
+              <line class="det" x1="426" y1="196" x2="474" y2="196"/>
+            </g>
+
+            <!-- ═══ SERVICE MODULE ═══ -->
+            <g class="rk" data-label="Service Module" data-side="0.5">
+              <rect x="426" y="198" width="48" height="46" rx="1"/>
+              <line class="det" x1="426" y1="214" x2="474" y2="214"/>
+              <line class="det" x1="426" y1="230" x2="474" y2="230"/>
+              <rect class="det2" x="421" y="206" width="5" height="9"/>
+              <rect class="det2" x="474" y="206" width="5" height="9"/>
+              <path class="bell" d="M442 244 L458 244 L464 266 L436 266 Z"/>
+            </g>
+
+            <!-- ═══ SPACECRAFT / LM ADAPTER ═══ -->
+            <g class="rk" data-label="Spacecraft / LM Adapter" data-side="1.3">
+              <path d="M426 268 L474 268 L492 310 L408 310 Z"/>
+              <line class="det" x1="450" y1="268" x2="450" y2="310"/>
+              <line class="det" x1="426" y1="268" x2="408" y2="310"/>
+              <line class="det" x1="474" y1="268" x2="492" y2="310"/>
+            </g>
+
+            <!-- ═══ INSTRUMENT UNIT ═══ -->
+            <g class="rk" data-label="Instrument Unit" data-side="-1.5">
+              <rect x="408" y="312" width="84" height="14" rx="1"/>
+              <line class="det" x1="430" y1="312" x2="430" y2="326"/>
+              <line class="det" x1="450" y1="312" x2="450" y2="326"/>
+              <line class="det" x1="470" y1="312" x2="470" y2="326"/>
+            </g>
+
+            <!-- ═══ S-IVB · THIRD STAGE ═══ -->
+            <g class="rk" data-label="S-IVB · 3rd stage">
+              <ellipse cx="450" cy="330" rx="34" ry="7"/>
+              <rect x="416" y="328" width="68" height="62" rx="3"/>
+              <line class="det" x1="416" y1="356" x2="484" y2="356"/>
+              <text class="sten" x="450" y="368">S-IVB</text>
+            </g>
+            <g class="rk" data-label="J-2 engine">
+              <path class="bell" d="M440 390 L460 390 L468 420 L432 420 Z"/>
+              <circle class="det2" cx="471" cy="398" r="5"/>
+              <line class="det" x1="450" y1="420" x2="450" y2="430"/>
+            </g>
+
+            <!-- ═══ INTERSTAGE ═══ -->
+            <g class="rk" data-label="Interstage" data-side="-1.7">
+              <path d="M416 422 L484 422 L500 438 L400 438 Z"/>
+              <line class="det" x1="424" y1="430" x2="476" y2="430"/>
+            </g>
+
+            <!-- ═══ S-II · SECOND STAGE ═══ -->
+            <g class="rk" data-label="S-II · 2nd stage">
+              <rect x="400" y="438" width="100" height="8"/>
+              <rect x="400" y="446" width="100" height="84" rx="3"/>
+              <line class="det" x1="400" y1="474" x2="500" y2="474"/>
+              <line class="det" x1="400" y1="504" x2="500" y2="504"/>
+              <line class="det" x1="422" y1="446" x2="422" y2="530"/>
+              <line class="det" x1="444" y1="446" x2="444" y2="530"/>
+              <line class="det" x1="466" y1="446" x2="466" y2="530"/>
+              <line class="det" x1="488" y1="446" x2="488" y2="530"/>
+              <text class="sten" x="450" y="492">USA</text>
+            </g>
+            <!-- 5 × J-2 -->
+            <g class="rk" data-side="-1.4"><path class="bell" d="M404 532 L420 532 L423 558 L401 558 Z"/></g>
+            <g class="rk" data-side="-0.7"><path class="bell" d="M423 532 L439 532 L442 558 L420 558 Z"/></g>
+            <g class="rk" data-label="5 × J-2 engines"><path class="bell" d="M442 532 L458 532 L461 558 L439 558 Z"/></g>
+            <g class="rk" data-side="0.7"><path class="bell" d="M461 532 L477 532 L480 558 L458 558 Z"/></g>
+            <g class="rk" data-side="1.4"><path class="bell" d="M480 532 L496 532 L499 558 L477 558 Z"/></g>
+
+            <!-- ═══ INTERSTAGE ═══ -->
+            <g class="rk" data-label="Interstage" data-side="1.7">
+              <rect x="400" y="562" width="100" height="12"/>
+              <line class="det" x1="422" y1="562" x2="422" y2="574"/>
+              <line class="det" x1="450" y1="562" x2="450" y2="574"/>
+              <line class="det" x1="478" y1="562" x2="478" y2="574"/>
+            </g>
+
+            <!-- ═══ S-IC · FIRST STAGE ═══ -->
+            <g class="rk" data-label="S-IC · 1st stage">
+              <rect x="398" y="574" width="104" height="8"/>
+              <rect x="396" y="582" width="108" height="116" rx="3"/>
+              <rect class="band" x="396" y="598" width="108" height="11"/>
+              <line class="det" x1="396" y1="642" x2="504" y2="642"/>
+              <line class="det" x1="396" y1="672" x2="504" y2="672"/>
+              <line class="det" x1="422" y1="609" x2="422" y2="698"/>
+              <line class="det" x1="450" y1="609" x2="450" y2="698"/>
+              <line class="det" x1="478" y1="609" x2="478" y2="698"/>
+              <text class="sten big" x="450" y="662">USA</text>
+            </g>
+            <g class="rk" data-label="Fins" data-side="-2.6"><path d="M398 662 L366 700 L398 700 Z"/></g>
+            <g class="rk" data-side="2.6"><path d="M502 662 L534 700 L502 700 Z"/></g>
+
+            <!-- ═══ THRUST STRUCTURE ═══ -->
+            <g class="rk" data-label="Thrust structure">
+              <path d="M396 698 L504 698 L522 724 L378 724 Z"/>
+              <line class="det" x1="410" y1="711" x2="490" y2="711"/>
+            </g>
+            <!-- 5 × F-1 -->
+            <g class="rk" data-side="-1.6"><path class="bell" d="M393 724 L415 724 L420 770 L388 770 Z"/><circle class="det2" cx="417" cy="731" r="4"/></g>
+            <g class="rk" data-side="-0.8"><path class="bell" d="M416 724 L438 724 L443 770 L411 770 Z"/><circle class="det2" cx="440" cy="731" r="4"/></g>
+            <g class="rk" data-label="5 × F-1 engines"><path class="bell" d="M439 724 L461 724 L466 770 L434 770 Z"/><circle class="det2" cx="463" cy="731" r="4"/></g>
+            <g class="rk" data-side="0.8"><path class="bell" d="M462 724 L484 724 L489 770 L457 770 Z"/><circle class="det2" cx="486" cy="731" r="4"/></g>
+            <g class="rk" data-side="1.6"><path class="bell" d="M485 724 L507 724 L512 770 L480 770 Z"/><circle class="det2" cx="514" cy="731" r="4"/></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ░░ PROPULSION DEEP DIVE ░░ -->
+    <section class="propulsion" id="propulsion">
+      <div class="propulsion__media">
+        <img src="https://images-assets.nasa.gov/image/KSC-2010-5818/KSC-2010-5818~large.jpg" alt="A rocket engine with exposed turbomachinery and nozzle" />
+        <div class="propulsion__media-scrim"></div>
+        <span class="propulsion__tag">STAGED COMBUSTION · LOX / LH₂</span>
+      </div>
+      <div class="propulsion__body">
+        <p class="section-eyebrow">04 — Propulsion</p>
+        <h2 class="section-title">A star, on a leash.</h2>
+        <p class="propulsion__lead">An engine is the whole point and the whole problem. It must burn hotter than a
+          blast furnace, survive its own exhaust, and never miss a beat — or the machine unmakes itself in
+          milliseconds. Here is how the fire is kept.</p>
+        <div class="cycle" id="cycle">
+          <div class="cycle__node" data-node="1"><span class="cycle__n">1</span><b>Turbopump</b><i>drives propellant to 300 bar</i></div>
+          <div class="cycle__arrow">→</div>
+          <div class="cycle__node" data-node="2"><span class="cycle__n">2</span><b>Preburner</b><i>fuel-rich gas spins the turbine</i></div>
+          <div class="cycle__arrow">→</div>
+          <div class="cycle__node" data-node="3"><span class="cycle__n">3</span><b>Chamber</b><i>full burn at 3,300°C</i></div>
+          <div class="cycle__arrow">→</div>
+          <div class="cycle__node" data-node="4"><span class="cycle__n">4</span><b>Nozzle</b><i>heat becomes velocity</i></div>
+        </div>
+        <div class="propulsion__grid">
+          <div><span class="k">Thrust (vac)</span><span class="v" data-count="2279" data-suffix=" kN">0</span></div>
+          <div><span class="k">Specific impulse</span><span class="v" data-count="452" data-suffix=" s">0</span></div>
+          <div><span class="k">Chamber pressure</span><span class="v" data-count="207" data-suffix=" bar">0</span></div>
+          <div><span class="k">Expansion ratio</span><span class="v" data-count="69" data-suffix=":1">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ LANDSCAPE ░░ -->
+    <section class="landscape" id="landscape">
+      <div class="landscape__head">
+        <p class="section-eyebrow">05 — The Landscape</p>
+        <h2 class="section-title">Who can make<br/>this much <span class="accent">noise.</span></h2>
+        <p class="landscape__note">A handful of vehicles carry almost everything humanity puts in orbit. Sorted by liftoff thrust.</p>
+      </div>
+      <div class="ltable" id="ltable">
+        <div class="ltable__row ltable__row--head">
+          <span>Vehicle</span><span>Operator</span><span class="num">Thrust</span><span class="num">Payload → LEO</span><span>Status</span>
+        </div>
+        <!-- rows injected by JS from data, with a fallback here -->
+        <div class="ltable__row" data-thrust="74.4"><span data-l>Starship / Super Heavy</span><span>SpaceX</span><span class="num">74.4 MN</span><span class="num">~150 t</span><span class="tag tag--live">Flying</span></div>
+        <div class="ltable__row" data-thrust="35.1"><span data-l>Saturn V</span><span>NASA</span><span class="num">35.1 MN</span><span class="num">140 t</span><span class="tag tag--ret">Retired</span></div>
+        <div class="ltable__row" data-thrust="39.1"><span data-l>SLS Block 1</span><span>NASA</span><span class="num">39.1 MN</span><span class="num">95 t</span><span class="tag tag--live">Flying</span></div>
+        <div class="ltable__row" data-thrust="27.6"><span data-l>Energia</span><span>USSR</span><span class="num">27.6 MN</span><span class="num">100 t</span><span class="tag tag--ret">Retired</span></div>
+        <div class="ltable__row" data-thrust="22.8"><span data-l>Falcon Heavy</span><span>SpaceX</span><span class="num">22.8 MN</span><span class="num">64 t</span><span class="tag tag--live">Flying</span></div>
+        <div class="ltable__row" data-thrust="17.6"><span data-l>New Glenn</span><span>Blue Origin</span><span class="num">17.6 MN</span><span class="num">45 t</span><span class="tag tag--live">Flying</span></div>
+        <div class="ltable__row" data-thrust="7.6"><span data-l>Falcon 9</span><span>SpaceX</span><span class="num">7.6 MN</span><span class="num">22.8 t</span><span class="tag tag--live">Flying</span></div>
+        <div class="ltable__row" data-thrust="15.0"><span data-l>Ariane 6</span><span>ArianeGroup</span><span class="num">15.0 MN</span><span class="num">21.6 t</span><span class="tag tag--live">Flying</span></div>
+      </div>
+
+      <div class="suppliers">
+        <p class="suppliers__label">Subsystems &amp; suppliers</p>
+        <div class="suppliers__track" id="suppliersTrack">
+          <span>Turbopumps</span><span>Avionics &amp; Flight Computer</span><span>Thrust Vector Control</span><span>Cryogenic Valves</span><span>Composite Overwrap Tanks</span><span>Ablative Heat Shield</span><span>Grid Fins</span><span>Guidance &amp; Star Trackers</span><span>Pyro Separation</span><span>Reaction Control Thrusters</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ CLOSING ░░ -->
+    <section class="closing" id="closing">
+      <div class="closing__media"><img src="https://images-assets.nasa.gov/image/PIA25892/PIA25892~large.jpg" alt="Spacecraft in orbit" /></div>
+      <div class="closing__scrim"></div>
+      <div class="closing__content">
+        <p class="section-eyebrow">Cutoff</p>
+        <h2 class="closing__title">Every gram that reaches orbit<br/>is the survivor of a <span class="accent">deliberate fire.</span></h2>
+        <p class="closing__text">The loudest thing we build exists to make one quiet box weightless. That is the whole trade — burn everything, keep the payload.</p>
+        <a class="closing__top" href="#top">↑ Back to top</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ░░ FOOTER / CREDITS ░░ -->
+  <footer class="footer">
+    <div class="footer__col">
+      <p class="footer__h">Humanity's Loudest Machine</p>
+      <p>A cinematic field guide to the anatomy of an orbital-class launch vehicle. An homage to long-form hardware deep dives.</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__h">Imagery</p>
+      <p>Photography courtesy of <b>NASA</b> &amp; <b>ESA</b> — public domain. Values are representative composites of real launch systems, not a single vehicle.</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__h">Built with</p>
+      <p><b>GSAP</b> + ScrollTrigger · <b>anime.js</b> · hand-drawn SVG · Web Audio. No frameworks.</p>
+    </div>
+    <div class="footer__meta"><span>© 2026</span><span>Field Guide № 001</span><span>T+ ∞</span></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
