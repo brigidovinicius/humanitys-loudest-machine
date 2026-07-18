@@ -10,6 +10,8 @@
 </head>
 <body>
 
+  <div class="frame" aria-hidden="true"></div>
+
   <!-- ░░ PRELOADER ░░ -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader__inner">
@@ -271,7 +273,7 @@
         <p class="anatomy__cred">Reference: NASA — Saturn V / Apollo Program (public domain)</p>
       </div>
 
-      <div class="teardown" id="teardownStage">
+      <div class="teardown mod" id="teardownStage">
         <div class="teardown__ui">
           <button class="teardown__toggle" id="teardownToggle" aria-pressed="false">
             <span class="teardown__toggle-dot"></span>
@@ -325,7 +327,7 @@
             </g>
 
             <!-- ═══ SPACECRAFT / LM ADAPTER ═══ -->
-            <g class="rk" data-label="Spacecraft / LM Adapter" data-side="1.3">
+            <g class="rk" data-label="LM Adapter" data-side="1.3">
               <path d="M426 268 L474 268 L492 310 L408 310 Z"/>
               <line class="det" x1="450" y1="268" x2="450" y2="310"/>
               <line class="det" x1="426" y1="268" x2="408" y2="310"/>
@@ -455,7 +457,7 @@
         <h2 class="section-title">Who can make<br/>this much <span class="accent">noise.</span></h2>
         <p class="landscape__note">A handful of vehicles carry almost everything humanity puts in orbit. Sorted by liftoff thrust.</p>
       </div>
-      <div class="ltable" id="ltable">
+      <div class="ltable mod" id="ltable">
         <div class="ltable__row ltable__row--head">
           <span>Vehicle</span><span>Operator</span><span class="num">Thrust</span><span class="num">Payload → LEO</span><span>Status</span>
         </div>
