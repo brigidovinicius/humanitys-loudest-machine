@@ -332,11 +332,44 @@ em{ color:var(--ember); font-style:italic; }
 .teardown__toggle-dot{ width:9px; height:9px; border-radius:50%; background:var(--ink-faint); box-shadow:0 0 0 0 rgba(255,68,56,.5); transition:background .3s; }
 .teardown__toggle[aria-pressed="true"] .teardown__toggle-dot{ background:var(--flame); animation:pulse 1.6s var(--ease) infinite; }
 @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(255,68,56,.5);} 70%{ box-shadow:0 0 0 10px rgba(255,68,56,0);} 100%{ box-shadow:0 0 0 0 rgba(255,68,56,0);} }
-.teardown__readout{ display:flex; align-items:baseline; gap:1.4rem; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+.teardown__readout{ display:flex; align-items:center; gap:1.4rem; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
 .teardown__count b{ color:var(--flame); font-size:1rem; }
-.teardown__hover{ color:var(--ink-dim); min-width:9ch; }
+.teardown__info{ display:flex; flex-direction:column; gap:.18rem; min-width:22ch; border-left:1px solid var(--line); padding-left:1.4rem; }
+.teardown__hover{ color:var(--ink); font-weight:600; letter-spacing:.14em; transition:color .25s var(--ease); }
+.teardown__info.is-live .teardown__hover{ color:var(--flame); }
+.teardown__spec{ color:var(--ink-dim); letter-spacing:.06em; text-transform:none; font-size:.72rem; line-height:1.35; }
+@media (max-width:560px){ .teardown__info{ min-width:0; } }
 
 .teardown__svg{ width:100%; height:min(126svh, 1180px); display:block; overflow:hidden; touch-action:pan-y; }
+
+/* ---------- official NASA 3D model ---------- */
+.model3d{ padding:clamp(6rem,12vh,11rem) var(--pad) clamp(3rem,6vh,5rem); max-width:var(--maxw); margin:0 auto; }
+.model3d__head{ max-width:640px; margin-bottom:1.4rem; }
+.model3d__ui{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:.5rem; }
+.model3d__meta{
+  display:flex; flex-direction:column; align-items:flex-end; gap:.18rem;
+  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-faint); text-align:right;
+}
+.model3d__file{ color:var(--ink-dim); }
+.model3d__hint{ color:var(--flame); }
+.model3d__viewport{
+  position:relative; width:100%; height:min(96svh, 860px);
+  cursor:grab; touch-action:pan-y;
+}
+.model3d__viewport:active{ cursor:grabbing; }
+.model3d__viewport canvas{ position:absolute; inset:0; width:100% !important; height:100% !important; display:block; }
+.model3d__loading{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.22em; color:var(--ink-faint);
+  text-transform:uppercase; pointer-events:none; transition:opacity .5s var(--ease);
+}
+.model3d__loading b{ color:var(--flame); margin:0 .4ch; }
+.model3d__loading.is-done{ opacity:0; }
+@media (max-width:560px){
+  .model3d__meta{ align-items:flex-start; text-align:left; }
+  .model3d__viewport{ height:70svh; }
+}
 .rk{ transform-box:fill-box; transform-origin:center center; cursor:pointer; }
 .rk path, .rk rect, .rk ellipse, .rk polygon{
   fill:url(#rkMetal); stroke:var(--steel); stroke-width:1.5;

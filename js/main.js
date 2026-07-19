@@ -186,6 +186,9 @@
     const toggle = $("#teardownToggle");
     const toggleLabel = toggle && $(".teardown__toggle-label", toggle);
     const hoverEl = $("#partHover");
+    const specEl = $("#partSpec");
+    const infoEl = $(".teardown__info");
+    const idleSpec = specEl ? specEl.textContent : "";
     if (!svg || !assembly) return;
 
     const parts = $$(".rk", assembly);
@@ -308,11 +311,20 @@
 
     if (toggle) toggle.addEventListener("click", () => setState(!isOpen));
 
-    // hover readout + highlight
+    // hover readout + highlight (label + flight-manual spec)
     data.forEach((d) => {
       if (!d.label) return;
-      d.p.addEventListener("mouseenter", () => { if (hoverEl) hoverEl.textContent = d.label; });
-      d.p.addEventListener("mouseleave", () => { if (hoverEl) hoverEl.textContent = "hover a part"; });
+      const spec = d.p.dataset.spec || "";
+      d.p.addEventListener("mouseenter", () => {
+        if (hoverEl) hoverEl.textContent = d.label;
+        if (specEl) specEl.textContent = spec;
+        if (infoEl) infoEl.classList.add("is-live");
+      });
+      d.p.addEventListener("mouseleave", () => {
+        if (hoverEl) hoverEl.textContent = "hover a part";
+        if (specEl) specEl.textContent = idleSpec;
+        if (infoEl) infoEl.classList.remove("is-live");
+      });
     });
 
     // auto-disassemble the first time it scrolls into view

@@ -34,6 +34,7 @@
     <nav class="nav__links">
       <a href="#components">Components</a>
       <a href="#anatomy">Anatomy</a>
+      <a href="#model3d">3D Model</a>
       <a href="#propulsion">Propulsion</a>
       <a href="#landscape">Landscape</a>
     </nav>
@@ -79,8 +80,8 @@
       </div>
       <div class="hero__spec">
         <div><b>110.6</b><span>m tall</span></div>
-        <div><b>35</b><span>MN liftoff thrust</span></div>
-        <div><b>2,970</b><span>t at liftoff</span></div>
+        <div><b>34.0</b><span>MN liftoff thrust</span></div>
+        <div><b>2,764</b><span>t at liftoff</span></div>
       </div>
     </section>
 
@@ -109,9 +110,9 @@
           <span class="stat__desc">The real destination is not up. It is sideways, fast enough to keep falling.</span>
         </div>
         <div class="stat" data-reveal>
-          <span class="stat__num" data-count="2" data-suffix=" stages">0</span>
-          <span class="stat__unit">to orbit</span>
-          <span class="stat__desc">Drop the dead weight, keep accelerating what remains.</span>
+          <span class="stat__num" data-count="3" data-suffix=" stages">0</span>
+          <span class="stat__unit">stacked to escape</span>
+          <span class="stat__desc">S-IC, S-II, S-IVB — each drops away spent so the rest keeps accelerating.</span>
         </div>
       </div>
     </section>
@@ -267,10 +268,10 @@
     <!-- ░░ INTERACTIVE TEARDOWN ░░ -->
     <section class="anatomy" id="anatomy">
       <div class="anatomy__head">
-        <p class="section-eyebrow">03 — Exploded View · Saturn V</p>
+        <p class="section-eyebrow">03 — Exploded View · Saturn V SA-503</p>
         <h2 class="section-title">The <span class="accent">Saturn V,</span><br/>in the air.</h2>
-        <p class="anatomy__note">NASA's Apollo Moon rocket — the most powerful launch vehicle ever flown operationally: 110.6 m tall, 2,970 t at liftoff, 33 MN off the pad. Drawn from the official stack and taken apart, component by component.</p>
-        <p class="anatomy__cred">Reference: NASA — Saturn V / Apollo Program (public domain)</p>
+        <p class="anatomy__note">NASA's Apollo Moon rocket — 363 ft (110.6 m) tall and 6,094,073 lb (2,764 t) fully fuelled, lifted by five F-1 engines making 7,650,000 lbf (34.0 MN) off the pad. Drawn from the official SA-503 stack and taken apart, component by component. Hover any part for its flight-manual specs.</p>
+        <p class="anatomy__cred">Reference: NASA — <em>Saturn V Flight Manual SA-503</em>, MSFC-MAN-503, 1 Nov 1968 (public domain)</p>
       </div>
 
       <div class="teardown mod" id="teardownStage">
@@ -281,7 +282,10 @@
           </button>
           <div class="teardown__readout">
             <span class="teardown__count"><b id="partCount">0</b> parts</span>
-            <span class="teardown__hover" id="partHover">hover a part</span>
+            <span class="teardown__info">
+              <span class="teardown__hover" id="partHover">hover a part</span>
+              <span class="teardown__spec" id="partSpec">official SA-503 flight-manual data</span>
+            </span>
           </div>
         </div>
 
@@ -301,7 +305,7 @@
           <g id="assembly">
 
             <!-- ═══ LAUNCH ESCAPE SYSTEM ═══ -->
-            <g class="rk" data-label="Launch Escape System">
+            <g class="rk" data-label="Launch Escape System" data-spec="Solid escape motor · 147,000 lbf · pulls the crew clear on abort">
               <path d="M450 70 L458 96 L442 96 Z"/>
               <rect x="442" y="96" width="16" height="26" rx="1"/>
               <path d="M445 122 L455 122 L461 156 L439 156 Z"/>
@@ -310,14 +314,14 @@
             </g>
 
             <!-- ═══ COMMAND MODULE ═══ -->
-            <g class="rk" data-label="Command Module" data-side="-0.4">
+            <g class="rk" data-label="Command Module" data-side="-0.4" data-spec="Apollo crew cabin · 3 astronauts · ablative heat shield to 2,760°C">
               <path d="M442 158 L458 158 L474 196 L426 196 Z"/>
               <circle class="det2" cx="450" cy="180" r="4"/>
               <line class="det" x1="426" y1="196" x2="474" y2="196"/>
             </g>
 
             <!-- ═══ SERVICE MODULE ═══ -->
-            <g class="rk" data-label="Service Module" data-side="0.5">
+            <g class="rk" data-label="Service Module" data-side="0.5" data-spec="SPS engine · 20,500 lbf · power, propellant & consumables">
               <rect x="426" y="198" width="48" height="46" rx="1"/>
               <line class="det" x1="426" y1="214" x2="474" y2="214"/>
               <line class="det" x1="426" y1="230" x2="474" y2="230"/>
@@ -327,7 +331,7 @@
             </g>
 
             <!-- ═══ SPACECRAFT / LM ADAPTER ═══ -->
-            <g class="rk" data-label="LM Adapter" data-side="1.3">
+            <g class="rk" data-label="LM Adapter" data-side="1.3" data-spec="Spacecraft-LM Adapter (SLA) · 4 panels shroud the lunar module">
               <path d="M426 268 L474 268 L492 310 L408 310 Z"/>
               <line class="det" x1="450" y1="268" x2="450" y2="310"/>
               <line class="det" x1="426" y1="268" x2="408" y2="310"/>
@@ -335,7 +339,7 @@
             </g>
 
             <!-- ═══ INSTRUMENT UNIT ═══ -->
-            <g class="rk" data-label="Instrument Unit" data-side="-1.5">
+            <g class="rk" data-label="Instrument Unit" data-side="-1.5" data-spec="IBM guidance ring · 21.7 ft ⌀ · 4,873 lb · steers the whole stack">
               <rect x="408" y="312" width="84" height="14" rx="1"/>
               <line class="det" x1="430" y1="312" x2="430" y2="326"/>
               <line class="det" x1="450" y1="312" x2="450" y2="326"/>
@@ -343,26 +347,26 @@
             </g>
 
             <!-- ═══ S-IVB · THIRD STAGE ═══ -->
-            <g class="rk" data-label="S-IVB · 3rd stage">
+            <g class="rk" data-label="S-IVB · 3rd stage" data-spec="McDonnell-Douglas · 59.3 ft · 262,300 lb · LOX/LH₂ · restartable">
               <ellipse cx="450" cy="330" rx="34" ry="7"/>
               <rect x="416" y="328" width="68" height="62" rx="3"/>
               <line class="det" x1="416" y1="356" x2="484" y2="356"/>
               <text class="sten" x="450" y="368">S-IVB</text>
             </g>
-            <g class="rk" data-label="J-2 engine">
+            <g class="rk" data-label="J-2 engine" data-spec="1 × J-2 · 203,000 lbf · burns twice: park orbit + translunar">
               <path class="bell" d="M440 390 L460 390 L468 420 L432 420 Z"/>
               <circle class="det2" cx="471" cy="398" r="5"/>
               <line class="det" x1="450" y1="420" x2="450" y2="430"/>
             </g>
 
             <!-- ═══ INTERSTAGE ═══ -->
-            <g class="rk" data-label="Interstage" data-side="-1.7">
+            <g class="rk" data-label="Interstage" data-side="-1.7" data-spec="S-II / S-IVB separation collar · linear-shaped-charge cut">
               <path d="M416 422 L484 422 L500 438 L400 438 Z"/>
               <line class="det" x1="424" y1="430" x2="476" y2="430"/>
             </g>
 
             <!-- ═══ S-II · SECOND STAGE ═══ -->
-            <g class="rk" data-label="S-II · 2nd stage">
+            <g class="rk" data-label="S-II · 2nd stage" data-spec="North American Rockwell · 81.5 ft · 1,034,900 lb fuelled · LOX/LH₂">
               <rect x="400" y="438" width="100" height="8"/>
               <rect x="400" y="446" width="100" height="84" rx="3"/>
               <line class="det" x1="400" y1="474" x2="500" y2="474"/>
@@ -376,12 +380,12 @@
             <!-- 5 × J-2 -->
             <g class="rk" data-side="-1.4"><path class="bell" d="M404 532 L420 532 L423 558 L401 558 Z"/></g>
             <g class="rk" data-side="-0.7"><path class="bell" d="M423 532 L439 532 L442 558 L420 558 Z"/></g>
-            <g class="rk" data-label="5 × J-2 engines"><path class="bell" d="M442 532 L458 532 L461 558 L439 558 Z"/></g>
+            <g class="rk" data-label="5 × J-2 engines" data-spec="5 × J-2 · 1,140,000 lbf · 367 s burn · 4 outboard gimbal"><path class="bell" d="M442 532 L458 532 L461 558 L439 558 Z"/></g>
             <g class="rk" data-side="0.7"><path class="bell" d="M461 532 L477 532 L480 558 L458 558 Z"/></g>
             <g class="rk" data-side="1.4"><path class="bell" d="M480 532 L496 532 L499 558 L477 558 Z"/></g>
 
             <!-- ═══ INTERSTAGE ═══ -->
-            <g class="rk" data-label="Interstage" data-side="1.7">
+            <g class="rk" data-label="Interstage" data-side="1.7" data-spec="S-IC / S-II separation ring · 4 ullage + 4 retrorockets">
               <rect x="400" y="562" width="100" height="12"/>
               <line class="det" x1="422" y1="562" x2="422" y2="574"/>
               <line class="det" x1="450" y1="562" x2="450" y2="574"/>
@@ -389,7 +393,7 @@
             </g>
 
             <!-- ═══ S-IC · FIRST STAGE ═══ -->
-            <g class="rk" data-label="S-IC · 1st stage">
+            <g class="rk" data-label="S-IC · 1st stage" data-spec="Boeing · 138 ft × 33 ft ⌀ · 4,792,200 lb fuelled · RP-1/LOX">
               <rect x="398" y="574" width="104" height="8"/>
               <rect x="396" y="582" width="108" height="116" rx="3"/>
               <rect class="band" x="396" y="598" width="108" height="11"/>
@@ -400,18 +404,18 @@
               <line class="det" x1="478" y1="609" x2="478" y2="698"/>
               <text class="sten big" x="450" y="662">USA</text>
             </g>
-            <g class="rk" data-label="Fins" data-side="-2.6"><path d="M398 662 L366 700 L398 700 Z"/></g>
+            <g class="rk" data-label="Fins" data-side="-2.6" data-spec="4 stabilizing fins · 63 ft span across the S-IC base"><path d="M398 662 L366 700 L398 700 Z"/></g>
             <g class="rk" data-side="2.6"><path d="M502 662 L534 700 L502 700 Z"/></g>
 
             <!-- ═══ THRUST STRUCTURE ═══ -->
-            <g class="rk" data-label="Thrust structure">
+            <g class="rk" data-label="Thrust structure" data-spec="Spreads 7.65 Mlbf into the tank · 4 holddown arms restrain liftoff">
               <path d="M396 698 L504 698 L522 724 L378 724 Z"/>
               <line class="det" x1="410" y1="711" x2="490" y2="711"/>
             </g>
             <!-- 5 × F-1 -->
             <g class="rk" data-side="-1.6"><path class="bell" d="M393 724 L415 724 L420 770 L388 770 Z"/><circle class="det2" cx="417" cy="731" r="4"/></g>
             <g class="rk" data-side="-0.8"><path class="bell" d="M416 724 L438 724 L443 770 L411 770 Z"/><circle class="det2" cx="440" cy="731" r="4"/></g>
-            <g class="rk" data-label="5 × F-1 engines"><path class="bell" d="M439 724 L461 724 L466 770 L434 770 Z"/><circle class="det2" cx="463" cy="731" r="4"/></g>
+            <g class="rk" data-label="5 × F-1 engines" data-spec="5 × F-1 · 7,650,000 lbf · 150.7 s · ~3 t propellant every second"><path class="bell" d="M439 724 L461 724 L466 770 L434 770 Z"/><circle class="det2" cx="463" cy="731" r="4"/></g>
             <g class="rk" data-side="0.8"><path class="bell" d="M462 724 L484 724 L489 770 L457 770 Z"/><circle class="det2" cx="486" cy="731" r="4"/></g>
             <g class="rk" data-side="1.6"><path class="bell" d="M485 724 L507 724 L512 770 L480 770 Z"/><circle class="det2" cx="514" cy="731" r="4"/></g>
           </g>
@@ -419,33 +423,59 @@
       </div>
     </section>
 
+    <!-- ░░ OFFICIAL NASA 3D MODEL ░░ -->
+    <section class="model3d" id="model3d">
+      <div class="model3d__head">
+        <p class="section-eyebrow">04 — The Official Model</p>
+        <h2 class="section-title">NASA's own <span class="accent">geometry.</span></h2>
+        <p class="anatomy__note">The agency's official Saturn V model — 22 separate meshes from NASA's 3D Resources library, rendered live in WebGL. Drag to orbit it. Then pull the stack apart.</p>
+      </div>
+
+      <div class="model3d__stage mod" id="modelStage">
+        <div class="model3d__ui">
+          <button class="teardown__toggle" id="modelToggle" aria-pressed="false">
+            <span class="teardown__toggle-dot"></span>
+            <span class="teardown__toggle-label">Separate stages</span>
+          </button>
+          <div class="model3d__meta">
+            <span class="model3d__file">SATURN-V.GLB · 906 KB</span>
+            <span class="model3d__hint" id="modelHint">drag to rotate</span>
+          </div>
+        </div>
+        <div class="model3d__viewport" id="modelViewport">
+          <div class="model3d__loading" id="modelLoading">LOADING OFFICIAL MODEL — <b id="modelPct">0</b>%</div>
+        </div>
+      </div>
+      <p class="anatomy__cred">Model: NASA / Michael D. Carbajal — science.nasa.gov/3d-resources · public domain, no endorsement implied</p>
+    </section>
+
     <!-- ░░ PROPULSION DEEP DIVE ░░ -->
     <section class="propulsion" id="propulsion">
       <div class="propulsion__media">
         <img src="https://images-assets.nasa.gov/image/KSC-2010-5818/KSC-2010-5818~large.jpg" alt="A rocket engine with exposed turbomachinery and nozzle" />
         <div class="propulsion__media-scrim"></div>
-        <span class="propulsion__tag">STAGED COMBUSTION · LOX / LH₂</span>
+        <span class="propulsion__tag">F-1 · GAS-GENERATOR CYCLE · LOX / RP-1</span>
       </div>
       <div class="propulsion__body">
-        <p class="section-eyebrow">04 — Propulsion</p>
+        <p class="section-eyebrow">05 — Propulsion</p>
         <h2 class="section-title">A star, on a leash.</h2>
-        <p class="propulsion__lead">An engine is the whole point and the whole problem. It must burn hotter than a
-          blast furnace, survive its own exhaust, and never miss a beat — or the machine unmakes itself in
-          milliseconds. Here is how the fire is kept.</p>
+        <p class="propulsion__lead">Five of these hang under the S-IC — the largest liquid-fuel engine ever flown.
+          Each F-1 swallows roughly <em>2.6 tonnes of propellant every second</em>, its single turbopump
+          delivering the power of a nuclear submarine just to feed the flame. Here is how that fire is kept.</p>
         <div class="cycle" id="cycle">
-          <div class="cycle__node" data-node="1"><span class="cycle__n">1</span><b>Turbopump</b><i>drives propellant to 300 bar</i></div>
+          <div class="cycle__node" data-node="1"><span class="cycle__n">1</span><b>Turbopump</b><i>55,000 hp · ~2.6 t/s</i></div>
           <div class="cycle__arrow">→</div>
-          <div class="cycle__node" data-node="2"><span class="cycle__n">2</span><b>Preburner</b><i>fuel-rich gas spins the turbine</i></div>
+          <div class="cycle__node" data-node="2"><span class="cycle__n">2</span><b>Gas generator</b><i>fuel-rich burn spins the turbine</i></div>
           <div class="cycle__arrow">→</div>
-          <div class="cycle__node" data-node="3"><span class="cycle__n">3</span><b>Chamber</b><i>full burn at 3,300°C</i></div>
+          <div class="cycle__node" data-node="3"><span class="cycle__n">3</span><b>Thrust chamber</b><i>LOX + RP-1 at ~3,300°C</i></div>
           <div class="cycle__arrow">→</div>
-          <div class="cycle__node" data-node="4"><span class="cycle__n">4</span><b>Nozzle</b><i>heat becomes velocity</i></div>
+          <div class="cycle__node" data-node="4"><span class="cycle__n">4</span><b>Nozzle</b><i>fuel-cooled bell · 16:1</i></div>
         </div>
         <div class="propulsion__grid">
-          <div><span class="k">Thrust (vac)</span><span class="v" data-count="2279" data-suffix=" kN">0</span></div>
-          <div><span class="k">Specific impulse</span><span class="v" data-count="452" data-suffix=" s">0</span></div>
-          <div><span class="k">Chamber pressure</span><span class="v" data-count="207" data-suffix=" bar">0</span></div>
-          <div><span class="k">Expansion ratio</span><span class="v" data-count="69" data-suffix=":1">0</span></div>
+          <div><span class="k">Thrust ea. (SL)</span><span class="v" data-count="6770" data-suffix=" kN">0</span></div>
+          <div><span class="k">Specific impulse</span><span class="v" data-count="263" data-suffix=" s">0</span></div>
+          <div><span class="k">Chamber pressure</span><span class="v" data-count="70" data-suffix=" bar">0</span></div>
+          <div><span class="k">Propellant flow</span><span class="v" data-count="2578" data-suffix=" kg/s">0</span></div>
         </div>
       </div>
     </section>
@@ -453,7 +483,7 @@
     <!-- ░░ LANDSCAPE ░░ -->
     <section class="landscape" id="landscape">
       <div class="landscape__head">
-        <p class="section-eyebrow">05 — The Landscape</p>
+        <p class="section-eyebrow">06 — The Landscape</p>
         <h2 class="section-title">Who can make<br/>this much <span class="accent">noise.</span></h2>
         <p class="landscape__note">A handful of vehicles carry almost everything humanity puts in orbit. Sorted by liftoff thrust.</p>
       </div>
@@ -514,5 +544,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
   <script src="js/main.js"></script>
+  <script type="importmap">
+    { "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/": "./js/vendor/addons/"
+    } }
+  </script>
+  <script type="module" src="js/rocket3d.js"></script>
 </body>
 </html>
